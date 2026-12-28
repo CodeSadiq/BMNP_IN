@@ -29,6 +29,12 @@ function buildWavePath(y: number, amplitude: number, phaseOffset = 0) {
   return d;
 }
 
+const HERO_HIGHLIGHTS = [
+  "No sensors in water",
+  "Purely mechanical switch",
+  "Energy saving",
+] as const;
+
 export function TankSimulator() {
   const tankClipId = useId();
   const [level, setLevel] = useState(0);
@@ -130,29 +136,36 @@ export function TankSimulator() {
   const frontWavePath = buildWavePath(y, isMoving ? 6 : 4, 0);
 
   return (
-    <div className="w hero">
-      <div>
-        <h1>
-          Tank full.
-          <br />
-          Motor off.
-        </h1>
-        <p>
-          BMNP is developing a mechanical float system that switches off your
-          water motor before the overhead tank overflows. No electronic sensors
-          in the tank.
-        </p>
-        <div className="hero-actions">
-          <button type="button" className="btn" onClick={handleStart}>
-            {BUTTON_LABELS[phase]}
-          </button>
-          <a href="#product" className="btn btn-secondary">
-            Explore our product
-          </a>
+    <section className="hero-section">
+      <div className="w hero">
+        <div className="hero-copy">
+          <span className="hero-eyebrow">Mechanical water-tank cut-off</span>
+          <h1>
+            Tank full.
+            <br />
+            <span className="hero-title-accent">Motor off.</span>
+          </h1>
+          <p className="hero-lead">
+            BMNP is developing a mechanical float system that switches off your
+            water motor before the overhead tank overflows. No electronic
+            sensors in the tank.
+          </p>
+          <div className="hero-actions">
+            <button type="button" className="btn hero-primary-btn" onClick={handleStart}>
+              {BUTTON_LABELS[phase]}
+            </button>
+            <a href="#product" className="btn btn-secondary">
+              Explore our product
+            </a>
+          </div>
+          <ul className="hero-highlights">
+            {HERO_HIGHLIGHTS.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
         </div>
-      </div>
 
-      <div className="hero-stage">
+        <div className="hero-stage">
         <svg
           className="tank-diagram"
           viewBox="0 0 430 450"
@@ -278,7 +291,8 @@ export function TankSimulator() {
             d="M12 118Q2 120 4 180V428H350"
             fill="none"
             stroke="#123f7a"
-            strokeWidth={5}
+            strokeWidth={2.5}
+            strokeLinecap="round"
           />
           <circle
             cx={24}
@@ -332,5 +346,6 @@ export function TankSimulator() {
         </svg>
       </div>
     </div>
+    </section>
   );
 }

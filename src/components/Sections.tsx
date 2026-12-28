@@ -386,7 +386,6 @@ export function TeamSection() {
         <div className="team-grid">
           {TEAM_MEMBERS.map((member) => (
             <figure key={member.src} className="team-card">
-              <div className="team-card-banner" aria-hidden="true" />
               <div className="team-photo">
                 <Image
                   src={member.src}
