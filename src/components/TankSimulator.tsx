@@ -1,0 +1,286 @@
+"use client";
+
+import { useEffect, useId, useRef, useState } from "react";
+
+type SimPhase = "idle" | "running" | "full" | "draining" | "resetting";
+
+const BUTTON_LABELS: Record<SimPhase, string> = {
+  idle: "Start the motor",
+  running: "Filling the tank",
+  full: "Tank full",
+  draining: "Draining the tank",
+  resetting: "Resetting switch",
+};
+
+function buildWavePath(y: number, amplitude: number, phaseOffset = 0) {
+  const period = 92;
+  const half = period / 2;
+  const quarter = period / 4;
+  const startX = 96 - phaseOffset;
+  let d = `M ${startX} ${y}`;
+
+  for (let i = 0; i < 5; i++) {
+    const x0 = startX + i * period;
+    d += ` Q ${x0 + quarter} ${y - amplitude}, ${x0 + half} ${y}`;
+    d += ` Q ${x0 + quarter * 3} ${y + amplitude}, ${x0 + period} ${y}`;
+  }
+
+  d += ` L ${startX + 5 * period} 316 L ${startX} 316 Z`;
+  return d;
+}
+
+export function TankSimulator() {
+  const tankClipId = useId();
+  const [level, setLevel] = useState(0);
+  const [tripK, setTripK] = useState(0);
+  const [phase, setPhase] = useState<SimPhase>("idle");
+  const levelRef = useRef(0);
+  const tripKRef = useRef(0);
+
+  useEffect(() => {
+    if (phase === "idle") return;
+
+    let rafId: number | null = null;
+    let timerId: ReturnType<typeof setTimeout> | null = null;
+    let lastTime = performance.now();
+
+    if (phase === "running") {
+      const step = (now: number) => {
+        const delta = Math.min(now - lastTime, 50);
+        lastTime = now;
+
+        const next = Math.min(1, levelRef.current + delta / 5000);
+        levelRef.current = next;
+        setLevel(next);
+
+        if (next >= 1) {
+          setPhase("full");
+          return;
+        }
+        rafId = requestAnimationFrame(step);
+      };
+      rafId = requestAnimationFrame(step);
+    } else if (phase === "full") {
+      const stepTrip = () => {
+        const next = Math.min(1, tripKRef.current + 0.08);
+        tripKRef.current = next;
+        setTripK(next);
+
+        if (next < 1) {
+          rafId = requestAnimationFrame(stepTrip);
+        } else {
+          timerId = setTimeout(() => {
+            setPhase("draining");
+          }, 1400);
+        }
+      };
+      rafId = requestAnimationFrame(stepTrip);
+    } else if (phase === "draining") {
+      const stepDrain = (now: number) => {
+        const delta = Math.min(now - lastTime, 50);
+        lastTime = now;
+
+        const next = Math.max(0, levelRef.current - delta / 2500);
+        levelRef.current = next;
+        setLevel(next);
+
+        if (next <= 0) {
+          setPhase("resetting");
+          return;
+        }
+        rafId = requestAnimationFrame(stepDrain);
+      };
+      rafId = requestAnimationFrame(stepDrain);
+    } else if (phase === "resetting") {
+      const stepReset = () => {
+        const next = Math.max(0, tripKRef.current - 0.08);
+        tripKRef.current = next;
+        setTripK(next);
+
+        if (next > 0) {
+          rafId = requestAnimationFrame(stepReset);
+        } else {
+          setPhase("idle");
+        }
+      };
+      rafId = requestAnimationFrame(stepReset);
+    }
+
+    return () => {
+      if (rafId !== null) cancelAnimationFrame(rafId);
+      if (timerId !== null) clearTimeout(timerId);
+    };
+  }, [phase]);
+
+  const handleStart = () => {
+    if (phase !== "idle") return;
+    levelRef.current = 0;
+    tripKRef.current = 0;
+    setLevel(0);
+    setTripK(0);
+    setPhase("running");
+  };
+
+  const y = 275 - level * 110;
+  const x = 160 + Math.sqrt(150 * 150 - (y - 150) ** 2);
+  const isRunning = phase === "running";
+  const isMoving = phase === "running" || phase === "draining";
+  const streamHeight = Math.max(0, y - 118);
+  const backWavePath = buildWavePath(y - 2, isMoving ? 5 : 3.5, 46);
+  const frontWavePath = buildWavePath(y, isMoving ? 6 : 4, 0);
+
+  return (
+    <div className="w hero">
+      <div>
+        <h1>
+          Tank full.
+          <br />
+          Motor off.
+        </h1>
+        <p>
+          BMNP is developing a mechanical float system that switches off your
+          water motor before the overhead tank overflows. No electronic sensors
+          in the tank.
+        </p>
+        <div className="hero-actions">
+          <button type="button" className="btn" onClick={handleStart}>
+            {BUTTON_LABELS[phase]}
+          </button>
+          <a href="#product" className="btn btn-secondary">
+            Explore our product
+          </a>
+        </div>
+      </div>
+
+      <div className="hero-stage">
+        <svg
+          className="tank-diagram"
+          viewBox="0 0 420 360"
+          role="img"
+          aria-label="Cutaway tank: a rising blue float lifts an arm that works a wall-mounted switch"
+        >
+          <defs>
+            <clipPath id={tankClipId}>
+              <rect x={96} y={84} width={276} height={224} rx={20} />
+            </clipPath>
+          </defs>
+          <rect width={420} height={360} rx={10} fill="#eef3f7" />
+          <path d="M24 333H396" stroke="#c5d2da" strokeWidth={2} />
+          <rect x={175} y={34} width={120} height={30} rx={8} fill="#efe8d6" />
+          <rect x={70} y={54} width={328} height={278} rx={30} fill="#f2ecdc" />
+          <path
+            d="M70 280H398V302Q398 332 368 332H100Q70 332 70 302Z"
+            fill="#1d5fb8"
+          />
+          <rect
+            x={96}
+            y={84}
+            width={276}
+            height={224}
+            rx={20}
+            fill="#a9b0b8"
+          />
+          <path
+            d="M420 100H345V118"
+            fill="none"
+            stroke="#1d5fb8"
+            strokeWidth={10}
+          />
+          <rect
+            x={341}
+            y={118}
+            width={8}
+            height={streamHeight}
+            fill="#2a92e0"
+            opacity={isRunning ? 0.8 : 0}
+          />
+          <g clipPath={`url(#${tankClipId})`}>
+            <path
+              d={backWavePath}
+              className={`water-wave water-wave-back${isMoving ? " is-active" : ""}`}
+              fill="#3da3ea"
+              opacity={0.55}
+            />
+            <path
+              d={frontWavePath}
+              className={`water-wave water-wave-front${isMoving ? " is-active" : ""}`}
+              fill="#1583d8"
+              opacity={0.92}
+            />
+          </g>
+          <line
+            x1={160}
+            y1={150}
+            x2={x}
+            y2={y}
+            stroke="#f7f4ea"
+            strokeWidth={8}
+            strokeLinecap="round"
+          />
+          <circle
+            cx={x}
+            cy={y}
+            r={30}
+            fill="#1667c9"
+            stroke="#0d478f"
+            strokeWidth={3}
+          />
+          <rect
+            x={26 - 20 * tripK}
+            y={149}
+            width={46}
+            height={11}
+            rx={2}
+            fill="#d9dde1"
+            stroke="#68727d"
+            strokeWidth={2}
+          />
+          <g stroke="#68727d" strokeWidth={1.5} fill="#d9dde1">
+            <rect x={50} y={134} width={78} height={32} rx={3} />
+            <path
+              d="M56 134v32M62 134v32M68 134v32M112 134v32M118 134v32M124 134v32"
+              fill="none"
+            />
+            <path d="M76 128L84 122H104V178H84L76 172Z" />
+            <path d="M128 132L172 143V157L128 168Z" />
+            <circle cx={160} cy={150} r={5} fill="#333b44" />
+          </g>
+          <line
+            x1={34}
+            y1={134}
+            x2={44 - 22 * tripK}
+            y2={170}
+            stroke="#0b2a4a"
+            strokeWidth={8}
+            strokeLinecap="round"
+          />
+          <rect
+            x={12}
+            y={104}
+            width={44}
+            height={30}
+            rx={3}
+            fill="#d9dde1"
+            stroke="#68727d"
+            strokeWidth={2}
+          />
+          <path
+            d="M12 118Q2 120 4 180V360"
+            fill="none"
+            stroke="#123f7a"
+            strokeWidth={5}
+          />
+          <circle
+            cx={24}
+            cy={115}
+            r={5}
+            fill={isRunning ? "#1fae63" : "#7b8b99"}
+          />
+          <text x={10} y={92} fontSize={14} fontWeight={600} fill="#0b2a4a">
+            {tripK > 0.5 ? "Switch off" : "Switch on"}
+          </text>
+        </svg>
+      </div>
+    </div>
+  );
+}

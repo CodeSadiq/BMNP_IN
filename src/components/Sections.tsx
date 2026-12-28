@@ -1,0 +1,383 @@
+import Image from "next/image";
+import { AboutSlideshow } from "@/components/AboutSlideshow";
+import { ProductShowcase } from "@/components/ProductShowcase";
+
+const PROBLEMS = [
+  {
+    tag: "Water waste",
+    title: "Clean water spills out of the overflow",
+    description:
+      "Once your overhead tank is full, the motor keeps pushing water onto the roof or down the drain until someone switches it off.",
+  },
+  {
+    tag: "Power & motor",
+    title: "You pay for wasted electricity and repairs",
+    description:
+      "Every extra minute the pump runs adds to your electricity bill and puts unnecessary heat and wear on the motor.",
+  },
+  {
+    tag: "Daily hassle",
+    title: "Someone always has to stay on watch",
+    description:
+      "Family members have to listen for overflow, check the tank level, or worry when leaving home with the motor on.",
+  },
+] as const;
+
+const HOW_IT_WORKS_STEPS = [
+  {
+    step: "Step 1",
+    title: "You switch on the motor",
+    description:
+      "Water begins pumping into the overhead tank while the float rests low near the bottom.",
+  },
+  {
+    step: "Step 2",
+    title: "The float rises with the water",
+    description:
+      "As the tank fills, the buoyant float lifts up and moves a mechanical arm connected through the tank wall.",
+  },
+  {
+    step: "Step 3",
+    title: "The motor turns off automatically",
+    description:
+      "Once the water reaches the full mark, the arm trips the outside switch and stops the motor before any overflow.",
+  },
+] as const;
+
+const TESTING_PLAN = [
+  "Repeated full and low water cycles",
+  "Mechanical durability",
+  "Different tank designs",
+  "Different water pressures",
+  "Cut-off reliability and failure conditions",
+  "Manual override",
+  "Electrical safety of the switch",
+  "Installation and maintenance",
+] as const;
+
+const USAGE_PLACES = [
+  "Individual homes",
+  "Apartments",
+  "Housing societies",
+  "Schools",
+  "Hospitals",
+  "Commercial buildings",
+  "Small industries",
+] as const;
+
+const RECOGNITIONS = [
+  {
+    id: "iitp",
+    name: "IIT Patna",
+    category: "Incubation centre",
+    src: "/images/logos/iit-patna.png",
+    width: 447,
+    height: 447,
+    round: true,
+  },
+  {
+    id: "cipet",
+    name: "CIPET Hajipur",
+    category: "Incubation centre",
+    src: "/images/logos/cipet-hajipur.png",
+    width: 66,
+    height: 65,
+    round: false,
+  },
+  {
+    id: "bihar",
+    name: "Bihar Startup",
+    category: "Startup recognition",
+    src: "/images/logos/bihar-startup.png",
+    width: 400,
+    height: 400,
+    round: false,
+  },
+  {
+    id: "dpiit",
+    name: "DPIIT, Startup India",
+    category: "Startup recognition",
+    src: "/images/logos/dpiit-startup-india.png",
+    width: 541,
+    height: 369,
+    round: false,
+  },
+  {
+    id: "aicte",
+    name: "AICTE approved",
+    category: "Approval",
+    src: "/images/logos/aicte.png",
+    width: 316,
+    height: 316,
+    round: false,
+  },
+] as const;
+
+const TEAM_MEMBERS = [
+  {
+    src: "/images/team-founder.webp",
+    alt: "BMNP founder",
+    caption: "Founder",
+    width: 480,
+    height: 480,
+  },
+  {
+    src: "/images/team-cofounder-1.webp",
+    alt: "BMNP co-founder",
+    caption: "Co-founder",
+    width: 480,
+    height: 480,
+  },
+  {
+    src: "/images/team-cofounder-2.webp",
+    alt: "BMNP co-founder",
+    caption: "Co-founder",
+    width: 480,
+    height: 480,
+  },
+] as const;
+
+const INTERNSHIP_ITEMS = [
+  {
+    src: "/images/internship-session-1.jpg",
+    alt: "Students collaborating on laptops during BMNP internship",
+    width: 1600,
+    height: 1200,
+  },
+  {
+    src: "/images/internship-session-2.jpg",
+    alt: "Student interns working together at training desks",
+    width: 1600,
+    height: 900,
+  },
+  {
+    src: "/images/gallery-internship-1.webp",
+    alt: "Students during internship certificate presentation at BMNP",
+    width: 720,
+    height: 540,
+  },
+  {
+    src: "/images/gallery-internship-6.webp",
+    alt: "Group photo during student internship program at BMNP",
+    width: 720,
+    height: 540,
+  },
+] as const;
+
+export function ProblemSection() {
+  return (
+    <section id="problem" className="section problem-section">
+      <div className="w two">
+        <div>
+          <h2>Why forgetting the motor is a daily problem</h2>
+          <p className="section-lead">
+            With a manual switch, one missed sound or busy morning turns into
+            wasted water, higher bills, and constant checking.
+          </p>
+        </div>
+        <dl className="detail-list problem-list">
+          {PROBLEMS.map((item) => (
+            <div key={item.title}>
+              <dt>
+                <span className="problem-tag">{item.tag}</span>
+                {item.title}
+              </dt>
+              <dd>{item.description}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </section>
+  );
+}
+
+export function HowItWorksSection() {
+  return (
+    <section id="how" className="section band">
+      <div className="w two">
+        <div>
+          <h2>How it works</h2>
+          <p className="band-lead">
+            A simple mechanical float inside the tank physically switches off
+            your motor outside—no wires, electronics, or sensors in the water.
+          </p>
+        </div>
+        <ol className="steps-list">
+          {HOW_IT_WORKS_STEPS.map((item) => (
+            <li key={item.title}>
+              <span className="step-label">{item.step}</span>
+              <h3>{item.title}</h3>
+              <p>{item.description}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  );
+}
+
+export function ProductSection() {
+  return (
+    <section id="product" className="section product-section">
+      <div className="w">
+        <ProductShowcase />
+
+        <div className="product-meta">
+          <div className="meta-card">
+            <h3>Before launch, we are testing</h3>
+            <ul className="testing-list">
+              {TESTING_PLAN.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+          </div>
+          <div className="meta-card">
+            <h3>Where it can be used</h3>
+            <p className="meta-copy">
+              Starting with individual homes, the same mechanical design can
+              later serve a wide range of buildings:
+            </p>
+            <ul className="usage-tags">
+              {USAGE_PLACES.map((place) => (
+                <li key={place}>{place}</li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function AboutSection() {
+  return (
+    <section id="about" className="section about-band">
+      <div className="w about-layout">
+        <AboutSlideshow />
+        <div>
+          <div className="about-head">
+            <span className="section-eyebrow">About BMNP</span>
+            <h2>Smart water. Sustainable future.</h2>
+          </div>
+          <div className="about-cards">
+            <div className="about-card">
+              <h3>Our mission</h3>
+              <p>
+                To develop simple, effective mechanical solutions that help
+                households stop wasting water and make daily water management
+                easier.
+              </p>
+            </div>
+            <div className="about-card">
+              <h3>Our vision</h3>
+              <p>
+                To become a trusted Indian name in water conservation, with
+                practical technology that homes and institutions can reach.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function RecognitionSection() {
+  return (
+    <section id="recognition" className="section recognition-section">
+      <div className="w">
+        <div className="recognition-head">
+          <h2>Incubation and recognition</h2>
+        </div>
+        <div className="recognition-grid">
+          {RECOGNITIONS.map((entry) => (
+            <div key={entry.id} className="recognition-card">
+              <div className="recognition-mark">
+                <Image
+                  src={entry.src}
+                  alt={entry.name}
+                  width={entry.width}
+                  height={entry.height}
+                  className={entry.round ? "is-round" : undefined}
+                />
+              </div>
+              <div className="recognition-text">
+                <span className="recognition-cat">{entry.category}</span>
+                <h3>{entry.name}</h3>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function TeamSection() {
+  return (
+    <section id="team" className="section team-section">
+      <div className="w">
+        <div className="team-head">
+          <span className="section-eyebrow">Leadership</span>
+          <h2>Founders &amp; team</h2>
+          <p className="section-lead">
+            Building practical, non-electric water conservation hardware at
+            Bihar Multinational Product.
+          </p>
+        </div>
+        <div className="team-grid">
+          {TEAM_MEMBERS.map((member) => (
+            <figure key={member.src} className="team-card">
+              <div className="team-photo">
+                <Image
+                  src={member.src}
+                  alt={member.alt}
+                  width={member.width}
+                  height={member.height}
+                />
+              </div>
+              <figcaption className="team-info">
+                <span className="team-role">{member.caption}</span>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function InternshipSection() {
+  return (
+    <section id="internship" className="section internship-section">
+      <div className="w">
+        <div className="two internship-head">
+          <div>
+            <span className="section-eyebrow">Student training</span>
+            <h2>Internship</h2>
+          </div>
+          <p className="section-lead">
+            BMNP has provided hands-on internships to students—engaging them in
+            practical hardware prototyping, product testing, and engineering
+            workflows—along with completion certificates.
+          </p>
+        </div>
+        <div className="internship-grid">
+          {INTERNSHIP_ITEMS.map((item) => (
+            <figure key={item.src} className="internship-card">
+              <div className="internship-photo">
+                <Image
+                  src={item.src}
+                  alt={item.alt}
+                  width={item.width}
+                  height={item.height}
+                  loading="lazy"
+                />
+              </div>
+            </figure>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
