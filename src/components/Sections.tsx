@@ -116,23 +116,26 @@ const RECOGNITIONS = [
 
 const TEAM_MEMBERS = [
   {
+    name: "Vivek Kumar",
+    role: "Founder",
     src: "/images/team-founder.webp",
-    alt: "BMNP founder",
-    caption: "Founder",
+    alt: "Vivek Kumar, Founder",
     width: 480,
     height: 480,
   },
   {
+    name: "Prince Kumar",
+    role: "Co-founder",
     src: "/images/team-cofounder-1.webp",
-    alt: "BMNP co-founder",
-    caption: "Co-founder",
+    alt: "Prince Kumar, Co-founder",
     width: 480,
     height: 480,
   },
   {
+    name: "Mohtashim Alam",
+    role: "Co-founder",
     src: "/images/team-cofounder-2.webp",
-    alt: "BMNP co-founder",
-    caption: "Co-founder",
+    alt: "Mohtashim Alam, Co-founder",
     width: 480,
     height: 480,
   },
@@ -383,6 +386,7 @@ export function TeamSection() {
         <div className="team-grid">
           {TEAM_MEMBERS.map((member) => (
             <figure key={member.src} className="team-card">
+              <div className="team-card-banner" aria-hidden="true" />
               <div className="team-photo">
                 <Image
                   src={member.src}
@@ -392,8 +396,8 @@ export function TeamSection() {
                 />
               </div>
               <figcaption className="team-info">
-                <span className="team-tag">Founding team</span>
-                <span className="team-role">{member.caption}</span>
+                <h3 className="team-name">{member.name}</h3>
+                <span className="team-role">{member.role}</span>
               </figcaption>
             </figure>
           ))}
