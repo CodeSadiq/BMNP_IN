@@ -155,7 +155,7 @@ export function TankSimulator() {
       <div className="hero-stage">
         <svg
           className="tank-diagram"
-          viewBox="0 0 420 360"
+          viewBox="0 0 430 450"
           role="img"
           aria-label="Cutaway tank: a rising blue float lifts an arm that works a wall-mounted switch"
         >
@@ -164,8 +164,18 @@ export function TankSimulator() {
               <rect x={96} y={84} width={276} height={224} rx={20} />
             </clipPath>
           </defs>
-          <rect width={420} height={360} rx={10} fill="#eef3f7" />
-          <path d="M24 333H396" stroke="#c5d2da" strokeWidth={2} />
+          <rect width={430} height={450} rx={10} fill="#dcedfa" />
+          <circle cx={372} cy={42} r={22} fill="#ffd166" />
+          <path
+            d="M60 46a14 14 0 0 1 26-6 12 12 0 0 1 20 10H62Z"
+            fill="#ffffff"
+          />
+          <rect y={332} width={430} height={14} fill="#8fa3b5" />
+          <rect x={20} y={346} width={300} height={104} fill="#f2e3cf" />
+          <path
+            d="M48 368h38v44H48ZM118 368h38v44H118ZM188 368h38v44H188ZM258 368h38v44H258Z"
+            fill="#35658c"
+          />
           <rect x={175} y={34} width={120} height={30} rx={8} fill="#efe8d6" />
           <rect x={70} y={54} width={328} height={278} rx={30} fill="#f2ecdc" />
           <path
@@ -181,7 +191,7 @@ export function TankSimulator() {
             fill="#a9b0b8"
           />
           <path
-            d="M420 100H345V118"
+            d="M412 402V100H345V118"
             fill="none"
             stroke="#1d5fb8"
             strokeWidth={10}
@@ -265,7 +275,7 @@ export function TankSimulator() {
             strokeWidth={2}
           />
           <path
-            d="M12 118Q2 120 4 180V360"
+            d="M12 118Q2 120 4 180V428H350"
             fill="none"
             stroke="#123f7a"
             strokeWidth={5}
@@ -279,6 +289,46 @@ export function TankSimulator() {
           <text x={10} y={92} fontSize={14} fontWeight={600} fill="#0b2a4a">
             {tripK > 0.5 ? "Switch off" : "Switch on"}
           </text>
+          <g>
+            <rect
+              x={348}
+              y={396}
+              width={56}
+              height={40}
+              rx={9}
+              fill="#1f7a4d"
+            />
+            <path
+              d="M356 396v40M364 396v40M372 396v40"
+              stroke="#145c39"
+              strokeWidth={3}
+            />
+            <rect
+              x={402}
+              y={402}
+              width={18}
+              height={28}
+              rx={4}
+              fill="#68727d"
+            />
+            <rect x={342} y={436} width={84} height={8} fill="#333b44" />
+            <circle
+              cx={389}
+              cy={408}
+              r={5}
+              fill={isRunning ? "#7dff9b" : "#d9dde1"}
+            />
+            <text
+              x={376}
+              y={390}
+              textAnchor="middle"
+              fontSize={14}
+              fontWeight={600}
+              fill="#0b2a4a"
+            >
+              Motor
+            </text>
+          </g>
         </svg>
       </div>
     </div>

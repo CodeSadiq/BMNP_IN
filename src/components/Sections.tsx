@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { AboutSlideshow } from "@/components/AboutSlideshow";
+import { PhotoSlideshow, type SlideItem } from "@/components/PhotoSlideshow";
 import { ProductShowcase } from "@/components/ProductShowcase";
 
 const PROBLEMS = [
@@ -137,32 +138,78 @@ const TEAM_MEMBERS = [
   },
 ] as const;
 
-const INTERNSHIP_ITEMS = [
+const INTERNSHIP_SLIDES: readonly SlideItem[] = [
+  {
+    src: "/images/internship-youth-day.jpg",
+    alt: "Students and mentors at National Youth Day internship session",
+    caption: "Student seminar & youth training session",
+    width: 1280,
+    height: 960,
+  },
+  {
+    src: "/images/internship-bit-patna.jpg",
+    alt: "BMNP student cohort at BIT Patna",
+    caption: "Training & skill cohort at BIT Patna",
+    width: 1280,
+    height: 960,
+  },
   {
     src: "/images/internship-session-1.jpg",
     alt: "Students collaborating on laptops during BMNP internship",
+    caption: "Collaborative workspace training",
     width: 1600,
     height: 1200,
   },
   {
     src: "/images/internship-session-2.jpg",
     alt: "Student interns working together at training desks",
+    caption: "Hands-on internship sessions",
     width: 1600,
     height: 900,
   },
   {
     src: "/images/gallery-internship-1.webp",
     alt: "Students during internship certificate presentation at BMNP",
+    caption: "Internship certificate presentation",
     width: 720,
     height: 540,
   },
   {
-    src: "/images/gallery-internship-6.webp",
-    alt: "Group photo during student internship program at BMNP",
+    src: "/images/gallery-internship-2.webp",
+    alt: "Student receiving internship completion certificate at BMNP",
+    caption: "Internship certificate presentation",
+    width: 720,
+    height: 960,
+  },
+  {
+    src: "/images/gallery-internship-3.webp",
+    alt: "Student interns with team during certificate presentation",
+    caption: "Internship certificate presentation",
     width: 720,
     height: 540,
   },
-] as const;
+  {
+    src: "/images/gallery-internship-4.webp",
+    alt: "Internship certificate award moment at BMNP",
+    caption: "Internship certificate presentation",
+    width: 720,
+    height: 960,
+  },
+  {
+    src: "/images/gallery-internship-5.webp",
+    alt: "Student intern holding completion certificate at BMNP",
+    caption: "Internship certificate presentation",
+    width: 720,
+    height: 960,
+  },
+  {
+    src: "/images/gallery-internship-6.webp",
+    alt: "Group photo during student internship program at BMNP",
+    caption: "Internship completion & group photo",
+    width: 720,
+    height: 540,
+  },
+];
 
 export function ProblemSection() {
   return (
@@ -289,24 +336,32 @@ export function RecognitionSection() {
         <div className="recognition-head">
           <h2>Incubation and recognition</h2>
         </div>
-        <div className="recognition-grid">
-          {RECOGNITIONS.map((entry) => (
-            <div key={entry.id} className="recognition-card">
-              <div className="recognition-mark">
-                <Image
-                  src={entry.src}
-                  alt={entry.name}
-                  width={entry.width}
-                  height={entry.height}
-                  className={entry.round ? "is-round" : undefined}
-                />
+        <div className="recognition-marquee">
+          <div className="recognition-track">
+            {[false, true].map((isDuplicate) => (
+              <div
+                key={isDuplicate ? "dup" : "primary"}
+                className="recognition-group"
+                aria-hidden={isDuplicate || undefined}
+              >
+                {RECOGNITIONS.map((entry) => (
+                  <div key={entry.id} className="recognition-card">
+                    <div className="recognition-mark">
+                      <Image
+                        src={entry.src}
+                        alt={isDuplicate ? "" : entry.name}
+                        width={entry.width}
+                        height={entry.height}
+                        className={entry.round ? "is-round" : undefined}
+                      />
+                    </div>
+                    <h3>{entry.name}</h3>
+                    <span className="recognition-cat">{entry.category}</span>
+                  </div>
+                ))}
               </div>
-              <div className="recognition-text">
-                <span className="recognition-cat">{entry.category}</span>
-                <h3>{entry.name}</h3>
-              </div>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
       </div>
     </section>
@@ -337,6 +392,7 @@ export function TeamSection() {
                 />
               </div>
               <figcaption className="team-info">
+                <span className="team-tag">Founding team</span>
                 <span className="team-role">{member.caption}</span>
               </figcaption>
             </figure>
@@ -350,33 +406,36 @@ export function TeamSection() {
 export function InternshipSection() {
   return (
     <section id="internship" className="section internship-section">
-      <div className="w">
-        <div className="two internship-head">
-          <div>
-            <span className="section-eyebrow">Student training</span>
-            <h2>Internship</h2>
+      <div className="w internship-layout">
+        <div className="internship-copy">
+          <div className="internship-head">
+            <span className="section-eyebrow">Internships &amp; careers</span>
+            <h2>Student training &amp; careers</h2>
+            <p className="section-lead">
+              BMNP has provided hands-on internships to students—involving them
+              in mechanical prototyping, testing, and hardware workflows—with
+              completion certificates.
+            </p>
           </div>
-          <p className="section-lead">
-            BMNP has provided hands-on internships to students—engaging them in
-            practical hardware prototyping, product testing, and engineering
-            workflows—along with completion certificates.
-          </p>
+
+          <div className="career-cta">
+            <div>
+              <h3>Careers &amp; future internships</h3>
+              <p className="meta-copy">
+                Interested in joining BMNP or applying for an upcoming student
+                internship? Get in touch with our team.
+              </p>
+            </div>
+            <a href="#contact" className="btn">
+              Contact us
+            </a>
+          </div>
         </div>
-        <div className="internship-grid">
-          {INTERNSHIP_ITEMS.map((item) => (
-            <figure key={item.src} className="internship-card">
-              <div className="internship-photo">
-                <Image
-                  src={item.src}
-                  alt={item.alt}
-                  width={item.width}
-                  height={item.height}
-                  loading="lazy"
-                />
-              </div>
-            </figure>
-          ))}
-        </div>
+
+        <PhotoSlideshow
+          slides={INTERNSHIP_SLIDES}
+          ariaLabel="BMNP student internship photos"
+        />
       </div>
     </section>
   );
