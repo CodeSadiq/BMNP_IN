@@ -10,7 +10,7 @@ const NAV_LINKS = [
   { href: "/#recognition", label: "Recognition" },
   { href: "/#team", label: "Team" },
   { href: "/#internship", label: "Internship" },
-  { href: "/#contact", label: "Contact" },
+  { href: "/contact", label: "Contact" },
 ] as const;
 
 export function Navbar() {

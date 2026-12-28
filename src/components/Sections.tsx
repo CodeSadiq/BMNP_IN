@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { AboutSlideshow } from "@/components/AboutSlideshow";
 import { PhotoSlideshow, type SlideItem } from "@/components/PhotoSlideshow";
 import { ProductShowcase } from "@/components/ProductShowcase";
@@ -429,9 +430,9 @@ export function InternshipSection() {
                 internship? Get in touch with our team.
               </p>
             </div>
-            <a href="#contact" className="btn">
+            <Link href="/contact" className="btn">
               Contact us
-            </a>
+            </Link>
           </div>
         </div>
 
