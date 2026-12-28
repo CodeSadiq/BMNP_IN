@@ -186,17 +186,75 @@ a {
 }
 
 .hero-section {
-  background: radial-gradient(
-      560px 380px at 78% 48%,
-      rgba(21, 131, 199, 0.11),
-      transparent 72%
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, #eef7fd 0%, #f6fbff 55%, var(--bg) 100%);
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.hero-grid-bg {
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(
+      to right,
+      rgba(21, 131, 199, 0.06) 1px,
+      transparent 1px
     ),
-    linear-gradient(180deg, #f3f9fd 0%, var(--bg) 100%);
+    linear-gradient(
+      to bottom,
+      rgba(21, 131, 199, 0.06) 1px,
+      transparent 1px
+    );
+  background-size: 48px 48px;
+  mask-image: radial-gradient(
+    ellipse 85% 75% at 60% 42%,
+    #000000 35%,
+    transparent 100%
+  );
+}
+
+.hero-rings {
+  position: absolute;
+  top: 50%;
+  right: 8%;
+  width: 560px;
+  height: 560px;
+  transform: translateY(-50%);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(21, 131, 199, 0.12) 0%,
+    rgba(21, 131, 199, 0.04) 48%,
+    transparent 70%
+  );
+  box-shadow:
+    0 0 0 1px rgba(21, 131, 199, 0.09),
+    0 0 0 72px rgba(21, 131, 199, 0.03),
+    0 0 0 73px rgba(21, 131, 199, 0.06);
+}
+
+.hero-wave-bg {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 88px;
+  color: rgba(21, 131, 199, 0.06);
+  display: block;
 }
 
 .hero {
+  position: relative;
+  z-index: 1;
   display: grid;
-  grid-template-columns: 1.08fr 1fr;
+  grid-template-columns: 0.95fr 1.15fr;
   gap: 40px;
   align-items: center;
   min-height: clamp(580px, 82vh, 800px);
@@ -270,7 +328,7 @@ a {
 
 .hero-stage {
   width: 100%;
-  max-width: 468px;
+  max-width: 580px;
   margin: auto;
   padding: 26px;
   border-radius: 20px;
@@ -280,12 +338,24 @@ a {
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .hero-section {
-    background: radial-gradient(
-        560px 380px at 78% 48%,
-        rgba(53, 167, 232, 0.14),
-        transparent 72%
+    background: linear-gradient(180deg, #0b2238 0%, var(--bg) 100%);
+  }
+
+  :root:not([data-theme="light"]) .hero-grid-bg {
+    background-image: linear-gradient(
+        to right,
+        rgba(53, 167, 232, 0.08) 1px,
+        transparent 1px
       ),
-      linear-gradient(180deg, #0b2238 0%, var(--bg) 100%);
+      linear-gradient(
+        to bottom,
+        rgba(53, 167, 232, 0.08) 1px,
+        transparent 1px
+      );
+  }
+
+  :root:not([data-theme="light"]) .hero-wave-bg {
+    color: rgba(53, 167, 232, 0.08);
   }
 
   :root:not([data-theme="light"]) .hero-eyebrow {
@@ -300,12 +370,24 @@ a {
 }
 
 :root[data-theme="dark"] .hero-section {
-  background: radial-gradient(
-      560px 380px at 78% 48%,
-      rgba(53, 167, 232, 0.14),
-      transparent 72%
+  background: linear-gradient(180deg, #0b2238 0%, var(--bg) 100%);
+}
+
+:root[data-theme="dark"] .hero-grid-bg {
+  background-image: linear-gradient(
+      to right,
+      rgba(53, 167, 232, 0.08) 1px,
+      transparent 1px
     ),
-    linear-gradient(180deg, #0b2238 0%, var(--bg) 100%);
+    linear-gradient(
+      to bottom,
+      rgba(53, 167, 232, 0.08) 1px,
+      transparent 1px
+    );
+}
+
+:root[data-theme="dark"] .hero-wave-bg {
+  color: rgba(53, 167, 232, 0.08);
 }
 
 :root[data-theme="dark"] .hero-eyebrow {
@@ -475,7 +557,21 @@ a {
 }
 
 .band {
-  background: var(--deep);
+  background-color: var(--deep);
+  background-image:
+    radial-gradient(
+      520px 360px at 85% 20%,
+      rgba(53, 167, 232, 0.16),
+      transparent 70%
+    ),
+    radial-gradient(
+      420px 320px at 12% 88%,
+      rgba(53, 167, 232, 0.1),
+      transparent 70%
+    ),
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 44px 44px, 44px 44px;
   color: var(--on);
   border: 0;
   padding: 88px 0;
@@ -538,6 +634,11 @@ a {
 
 .product-section {
   padding: 68px 0;
+  background: radial-gradient(
+    520px 380px at 78% 28%,
+    rgba(21, 131, 199, 0.08),
+    transparent 72%
+  );
 }
 
 .product-top {
@@ -646,7 +747,13 @@ a {
 }
 
 .about-band {
-  background: #f4f7fa;
+  background:
+    radial-gradient(
+      480px 340px at 18% 50%,
+      rgba(21, 131, 199, 0.09),
+      transparent 70%
+    ),
+    linear-gradient(135deg, #f2f7fc 0%, #f8fbfe 55%, #eef5fb 100%);
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
   padding: 72px 0;
@@ -654,12 +761,24 @@ a {
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .about-band {
-    background: #0c2136;
+    background:
+      radial-gradient(
+        480px 340px at 18% 50%,
+        rgba(53, 167, 232, 0.1),
+        transparent 70%
+      ),
+      #0c2136;
   }
 }
 
 :root[data-theme="dark"] .about-band {
-  background: #0c2136;
+  background:
+    radial-gradient(
+      480px 340px at 18% 50%,
+      rgba(53, 167, 232, 0.1),
+      transparent 70%
+    ),
+    #0c2136;
 }
 
 .about-head {
@@ -882,6 +1001,35 @@ figcaption {
 
 .internship-section {
   padding: 72px 0;
+  background:
+    radial-gradient(
+      480px 360px at 80% 52%,
+      rgba(21, 131, 199, 0.08),
+      transparent 70%
+    ),
+    linear-gradient(180deg, var(--bg) 0%, #f5fafe 100%);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .internship-section {
+    background:
+      radial-gradient(
+        480px 360px at 80% 52%,
+        rgba(53, 167, 232, 0.1),
+        transparent 70%
+      ),
+      var(--bg);
+  }
+}
+
+:root[data-theme="dark"] .internship-section {
+  background:
+    radial-gradient(
+      480px 360px at 80% 52%,
+      rgba(53, 167, 232, 0.1),
+      transparent 70%
+    ),
+    var(--bg);
 }
 
 .internship-layout {
@@ -937,17 +1085,41 @@ figcaption {
 
 .team-section {
   padding: 92px 0;
-  background: #f4f7fa;
+  background-color: #f4f7fa;
+  background-image:
+    radial-gradient(
+      620px 320px at 82% 18%,
+      rgba(21, 131, 199, 0.08),
+      transparent 70%
+    ),
+    radial-gradient(rgba(21, 131, 199, 0.09) 1px, transparent 1px);
+  background-size: 100% 100%, 24px 24px;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .team-section {
-    background: #0c2136;
+    background-color: #0c2136;
+    background-image:
+      radial-gradient(
+        620px 320px at 82% 18%,
+        rgba(53, 167, 232, 0.1),
+        transparent 70%
+      ),
+      radial-gradient(rgba(53, 167, 232, 0.1) 1px, transparent 1px);
+    background-size: 100% 100%, 24px 24px;
   }
 }
 
 :root[data-theme="dark"] .team-section {
-  background: #0c2136;
+  background-color: #0c2136;
+  background-image:
+    radial-gradient(
+      620px 320px at 82% 18%,
+      rgba(53, 167, 232, 0.1),
+      transparent 70%
+    ),
+    radial-gradient(rgba(53, 167, 232, 0.1) 1px, transparent 1px);
+  background-size: 100% 100%, 24px 24px;
 }
 
 .recognition-section {
@@ -1533,6 +1705,15 @@ figcaption {
     min-height: auto;
     padding-top: 48px;
     padding-bottom: 56px;
+  }
+
+  .hero-rings {
+    top: auto;
+    bottom: -120px;
+    right: 50%;
+    width: 420px;
+    height: 420px;
+    transform: translateX(50%);
   }
 }
 

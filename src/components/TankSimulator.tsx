@@ -19,13 +19,13 @@ function buildWavePath(y: number, amplitude: number, phaseOffset = 0) {
   const startX = 96 - phaseOffset;
   let d = `M ${startX} ${y}`;
 
-  for (let i = 0; i < 5; i++) {
+  for (let i = 0; i < 6; i++) {
     const x0 = startX + i * period;
     d += ` Q ${x0 + quarter} ${y - amplitude}, ${x0 + half} ${y}`;
     d += ` Q ${x0 + quarter * 3} ${y + amplitude}, ${x0 + period} ${y}`;
   }
 
-  d += ` L ${startX + 5 * period} 316 L ${startX} 316 Z`;
+  d += ` L ${startX + 6 * period} 316 L ${startX} 316 Z`;
   return d;
 }
 
@@ -128,7 +128,7 @@ export function TankSimulator() {
   };
 
   const y = 275 - level * 110;
-  const x = 160 + Math.sqrt(150 * 150 - (y - 150) ** 2);
+  const x = 160 + Math.sqrt(200 * 200 - (y - 150) ** 2);
   const isRunning = phase === "running";
   const isMoving = phase === "running" || phase === "draining";
   const streamHeight = Math.max(0, y - 118);
@@ -137,6 +137,20 @@ export function TankSimulator() {
 
   return (
     <section className="hero-section">
+      <div className="hero-bg" aria-hidden="true">
+        <div className="hero-grid-bg" />
+        <div className="hero-rings" />
+        <svg
+          className="hero-wave-bg"
+          viewBox="0 0 1440 120"
+          preserveAspectRatio="none"
+        >
+          <path
+            d="M0 56C240 18 480 96 720 62C960 28 1200 18 1440 58V120H0Z"
+            fill="currentColor"
+          />
+        </svg>
+      </div>
       <div className="w hero">
         <div className="hero-copy">
           <span className="hero-eyebrow">Mechanical water-tank cut-off</span>
@@ -168,49 +182,49 @@ export function TankSimulator() {
         <div className="hero-stage">
         <svg
           className="tank-diagram"
-          viewBox="0 0 430 450"
+          viewBox="0 0 540 450"
           role="img"
           aria-label="Cutaway tank: a rising blue float lifts an arm that works a wall-mounted switch"
         >
           <defs>
             <clipPath id={tankClipId}>
-              <rect x={96} y={84} width={276} height={224} rx={20} />
+              <rect x={96} y={84} width={376} height={224} rx={20} />
             </clipPath>
           </defs>
-          <rect width={430} height={450} rx={10} fill="#dcedfa" />
-          <circle cx={372} cy={42} r={22} fill="#ffd166" />
+          <rect width={540} height={450} rx={10} fill="#dcedfa" />
+          <circle cx={478} cy={42} r={22} fill="#ffd166" />
           <path
-            d="M60 46a14 14 0 0 1 26-6 12 12 0 0 1 20 10H62Z"
+            d="M64 46a14 14 0 0 1 26-6 12 12 0 0 1 20 10H66Z"
             fill="#ffffff"
           />
-          <rect y={332} width={430} height={14} fill="#8fa3b5" />
-          <rect x={20} y={346} width={300} height={104} fill="#f2e3cf" />
+          <rect y={332} width={540} height={14} fill="#8fa3b5" />
+          <rect x={24} y={346} width={382} height={104} fill="#f2e3cf" />
           <path
-            d="M48 368h38v44H48ZM118 368h38v44H118ZM188 368h38v44H188ZM258 368h38v44H258Z"
+            d="M48 368h38v44H48ZM122 368h38v44H122ZM196 368h38v44H196ZM270 368h38v44H270ZM344 368h38v44H344Z"
             fill="#35658c"
           />
-          <rect x={175} y={34} width={120} height={30} rx={8} fill="#efe8d6" />
-          <rect x={70} y={54} width={328} height={278} rx={30} fill="#f2ecdc" />
+          <rect x={220} y={34} width={128} height={30} rx={8} fill="#efe8d6" />
+          <rect x={70} y={54} width={428} height={278} rx={30} fill="#f2ecdc" />
           <path
-            d="M70 280H398V302Q398 332 368 332H100Q70 332 70 302Z"
+            d="M70 280H498V302Q498 332 468 332H100Q70 332 70 302Z"
             fill="#1d5fb8"
           />
           <rect
             x={96}
             y={84}
-            width={276}
+            width={376}
             height={224}
             rx={20}
             fill="#a9b0b8"
           />
           <path
-            d="M412 402V100H345V118"
+            d="M512 402V100H445V118"
             fill="none"
             stroke="#1d5fb8"
             strokeWidth={10}
           />
           <rect
-            x={341}
+            x={441}
             y={118}
             width={8}
             height={streamHeight}
@@ -288,7 +302,7 @@ export function TankSimulator() {
             strokeWidth={2}
           />
           <path
-            d="M12 118Q2 120 4 180V428H350"
+            d="M12 118Q2 120 4 180V428H450"
             fill="none"
             stroke="#123f7a"
             strokeWidth={2.5}
@@ -305,7 +319,7 @@ export function TankSimulator() {
           </text>
           <g>
             <rect
-              x={348}
+              x={448}
               y={396}
               width={56}
               height={40}
@@ -313,27 +327,27 @@ export function TankSimulator() {
               fill="#1f7a4d"
             />
             <path
-              d="M356 396v40M364 396v40M372 396v40"
+              d="M456 396v40M464 396v40M472 396v40"
               stroke="#145c39"
               strokeWidth={3}
             />
             <rect
-              x={402}
+              x={502}
               y={402}
               width={18}
               height={28}
               rx={4}
               fill="#68727d"
             />
-            <rect x={342} y={436} width={84} height={8} fill="#333b44" />
+            <rect x={442} y={436} width={84} height={8} fill="#333b44" />
             <circle
-              cx={389}
+              cx={489}
               cy={408}
               r={5}
               fill={isRunning ? "#7dff9b" : "#d9dde1"}
             />
             <text
-              x={376}
+              x={476}
               y={390}
               textAnchor="middle"
               fontSize={14}
