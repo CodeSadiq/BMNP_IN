@@ -40,9 +40,15 @@ const HOW_IT_WORKS_STEPS = [
   },
   {
     step: "Step 3",
-    title: "The motor turns off automatically",
+    title: "The motor turns off when full",
     description:
-      "Once the water reaches the full mark, the arm trips the outside switch and stops the motor before any overflow.",
+      "Once the water reaches the full mark, the arm trips the outside switch to turn off the motor before any overflow.",
+  },
+  {
+    step: "Step 4",
+    title: "The motor restarts when the level drops",
+    description:
+      "As water is used and the level drops to a low mark, the float lowers, switches the lever back on, and starts the motor automatically.",
   },
 ] as const;
 
@@ -258,8 +264,9 @@ export function HowItWorksSection() {
         <div>
           <h2>How it works</h2>
           <p className="band-lead">
-            A simple mechanical float inside the tank physically switches off
-            your motor outside—no wires, electronics, or sensors in the water.
+            A simple mechanical float inside the tank automatically switches your
+            motor off when full and back on when the water drops to a low
+            level—with no wires, electronics, or sensors in the water.
           </p>
         </div>
         <ol className="steps-list">

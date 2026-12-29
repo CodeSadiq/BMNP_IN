@@ -19,7 +19,7 @@ const instrumentSans = Instrument_Sans({
 export const metadata: Metadata = {
   title: "BMNP — Mechanical water tank auto cut-off",
   description:
-    "Website for BMNP, a mechanical float-based water tank auto cut-off in development for Indian homes. Visitors can run a tank diagram to watch the float stop the motor, and read about the problem, the testing plan and the mission.",
+    "Website for BMNP, a mechanical float-based water tank controller in development for Indian homes. Watch the float switch the motor off when the tank is full and back on when the water drops to a low level, and read about the problem, testing plan, and mission.",
 };
 
 export const viewport: Viewport = {

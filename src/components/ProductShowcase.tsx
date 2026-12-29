@@ -49,8 +49,9 @@ export function ProductShowcase() {
         <h2>The switch mechanism</h2>
         <p className="section-lead">
           A threaded body fits through the tank wall with a hex nut. Inside, a
-          pivoting lever moves with the float and trips the motor switch
-          outside—so no sensors or electricity ever touch the water.
+          pivoting lever follows the float—switching the motor off when the
+          water rises to full and back on when the level drops—so no sensors or
+          electricity ever touch the water.
         </p>
         <p className="selected-finish">
           Selected finish: <strong>{active.color}</strong>

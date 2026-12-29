@@ -171,8 +171,9 @@ export function TankSimulator() {
             <span className="hero-title-accent">Motor off.</span>
           </h1>
           <p className="hero-lead">
-            BMNP is developing a mechanical float system that switches off your
-            water motor before the overhead tank overflows. No electronic
+            BMNP is developing a mechanical float system that automatically
+            switches your water motor off when the overhead tank is full and
+            back on when the water drops to a low level—with no electronic
             sensors in the tank.
           </p>
           <div className="hero-actions">
@@ -195,7 +196,7 @@ export function TankSimulator() {
           className="tank-diagram"
           viewBox="0 0 540 450"
           role="img"
-          aria-label="Cutaway tank: a rising blue float lifts an arm that works a wall-mounted switch"
+          aria-label="Cutaway tank: a blue float rises to switch the motor off when full and lowers to switch the motor back on when water drops"
         >
           <defs>
             <clipPath id={tankClipId}>
