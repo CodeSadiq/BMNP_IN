@@ -78,6 +78,15 @@ const RECOGNITIONS = [
     round: true,
   },
   {
+    id: "fist-iitp",
+    name: "FIST, IIT Patna",
+    category: "Incubation centre",
+    src: "/images/logos/fist-iit-patna.jpg",
+    width: 498,
+    height: 507,
+    round: true,
+  },
+  {
     id: "cipet",
     name: "CIPET Hajipur",
     category: "Incubation centre",

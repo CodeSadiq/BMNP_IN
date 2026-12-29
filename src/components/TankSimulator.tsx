@@ -29,6 +29,8 @@ function buildWavePath(y: number, amplitude: number, phaseOffset = 0) {
   return d;
 }
 
+const TOTAL_CYCLES = 5;
+
 const HERO_HIGHLIGHTS = [
   "No sensors in water",
   "Purely mechanical switch",
@@ -42,6 +44,7 @@ export function TankSimulator() {
   const [phase, setPhase] = useState<SimPhase>("idle");
   const levelRef = useRef(0);
   const tripKRef = useRef(0);
+  const cyclesRemainingRef = useRef(0);
 
   useEffect(() => {
     if (phase === "idle") return;
@@ -106,7 +109,14 @@ export function TankSimulator() {
         if (next > 0) {
           rafId = requestAnimationFrame(stepReset);
         } else {
-          setPhase("idle");
+          cyclesRemainingRef.current -= 1;
+          if (cyclesRemainingRef.current > 0) {
+            timerId = setTimeout(() => {
+              setPhase("running");
+            }, 400);
+          } else {
+            setPhase("idle");
+          }
         }
       };
       rafId = requestAnimationFrame(stepReset);
@@ -120,6 +130,7 @@ export function TankSimulator() {
 
   const handleStart = () => {
     if (phase !== "idle") return;
+    cyclesRemainingRef.current = TOTAL_CYCLES;
     levelRef.current = 0;
     tripKRef.current = 0;
     setLevel(0);
