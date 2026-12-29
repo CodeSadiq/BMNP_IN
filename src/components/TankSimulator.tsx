@@ -365,7 +365,7 @@ export function TankSimulator() {
               fontWeight={600}
               fill="#0b2a4a"
             >
-              Motor
+              {tripK > 0.5 ? "Motor off" : "Motor on"}
             </text>
           </g>
         </svg>
