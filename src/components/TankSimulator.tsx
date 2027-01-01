@@ -171,10 +171,8 @@ export function TankSimulator() {
             <span className="hero-title-accent">Motor off.</span>
           </h1>
           <p className="hero-lead">
-            BMNP is developing a mechanical float system that automatically
-            switches your water motor off when the overhead tank is full and
-            back on when the water drops to a low level—with no electronic
-            sensors in the tank.
+            Mechanical float switch that turns your motor off when the tank is
+            full and back on when water drops low—with no sensors in the tank.
           </p>
           <div className="hero-actions">
             <button type="button" className="btn hero-primary-btn" onClick={handleStart}>

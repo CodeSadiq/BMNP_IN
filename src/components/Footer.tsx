@@ -31,8 +31,8 @@ export function Footer() {
               />
             </Link>
             <p className="footer-tagline">
-              Practical, non-electric water conservation hardware built to stop
-              overhead tank overflow before a single drop is wasted.
+              Non-electric water conservation hardware built to stop overhead
+              tank overflow.
             </p>
             <span className="footer-location">Bihar, India</span>
           </div>

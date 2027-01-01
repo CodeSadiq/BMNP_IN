@@ -54,10 +54,9 @@ export function ProductShowcase() {
           <span>per unit</span>
         </p>
         <p className="section-lead">
-          A threaded body mounts through the tank wall with a hex nut. Inside,
-          a pivoting lever moves with the float to switch the motor off when
-          the tank fills and back on when the water drops, keeping all wiring
-          outside the tank.
+          Mounted through the tank wall with a threaded nut, the inner float
+          lever turns the motor off when full and back on when low—keeping all
+          wiring outside the water.
         </p>
 
         <div className="finish-picker">

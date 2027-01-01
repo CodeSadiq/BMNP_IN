@@ -1957,8 +1957,12 @@ figure img {
 
 @media (max-width: 760px) {
   body {
-    font-size: 15px;
-    line-height: 1.55;
+    font-size: 14.5px;
+    line-height: 1.62;
+  }
+
+  p + p {
+    margin-top: 12px;
   }
 
   .w {
@@ -1969,24 +1973,24 @@ figure img {
   .problem-section h2,
   .band h2,
   .team-head h2 {
-    font-size: 1.5rem;
-    margin-bottom: 10px;
+    font-size: 1.42rem;
+    margin-bottom: 12px;
   }
 
   h3 {
-    font-size: 1.12rem;
-    margin-bottom: 4px;
+    font-size: 1.06rem;
+    margin-bottom: 8px;
   }
 
   .section-eyebrow {
-    font-size: 0.76rem;
-    margin-bottom: 4px;
+    font-size: 0.74rem;
+    margin-bottom: 6px;
   }
 
   .section-lead,
   .band-lead {
-    font-size: 0.94rem;
-    line-height: 1.5;
+    font-size: 0.92rem;
+    line-height: 1.62;
   }
 
   .btn {
@@ -2027,18 +2031,18 @@ figure img {
   }
 
   .two {
-    gap: 18px;
+    gap: 24px;
   }
 
   .hero {
-    gap: 14px;
+    gap: 18px;
     min-height: auto;
-    padding-top: 16px;
-    padding-bottom: 22px;
+    padding-top: 18px;
+    padding-bottom: 24px;
   }
 
   .hero-eyebrow {
-    margin-bottom: 8px;
+    margin-bottom: 10px;
     padding: 4px 10px;
     font-size: 0.72rem;
   }
@@ -2049,8 +2053,8 @@ figure img {
 
   .hero-lead {
     font-size: 0.93rem;
-    line-height: 1.46;
-    margin: 8px 0 14px;
+    line-height: 1.58;
+    margin: 12px 0 18px;
   }
 
   .hero-actions {
@@ -2104,7 +2108,7 @@ figure img {
   }
 
   .problem-list div {
-    padding: 0 0 18px 16px;
+    padding: 0 0 26px 16px;
   }
 
   .problem-list div:last-child {
@@ -2113,17 +2117,17 @@ figure img {
 
   .problem-tag {
     font-size: 0.76rem;
-    margin-bottom: 4px;
+    margin-bottom: 5px;
   }
 
   .problem-list dt {
     font-size: 1.15rem;
-    margin-bottom: 4px;
+    margin-bottom: 8px;
   }
 
   .problem-list dd {
     font-size: 0.92rem;
-    line-height: 1.5;
+    line-height: 1.6;
   }
 
   .band {
@@ -2135,7 +2139,7 @@ figure img {
   }
 
   .steps-list li {
-    padding: 0 0 18px 16px;
+    padding: 0 0 26px 16px;
   }
 
   .steps-list li:last-child {
@@ -2144,16 +2148,17 @@ figure img {
 
   .step-label {
     font-size: 0.76rem;
-    margin-bottom: 3px;
+    margin-bottom: 4px;
   }
 
   .steps-list h3 {
     font-size: 1.18rem;
-    margin-bottom: 4px;
+    margin-bottom: 8px;
   }
 
   .steps-list p {
     font-size: 0.92rem;
+    line-height: 1.6;
   }
 
   .product-section {
@@ -2172,6 +2177,7 @@ figure img {
 
   .product-top .section-lead {
     font-size: 0.93rem;
+    line-height: 1.6;
   }
 
   .finish-picker {
@@ -2199,9 +2205,14 @@ figure img {
   }
 
   .product-specs {
-    margin-top: 18px;
-    padding-top: 16px;
-    gap: 18px;
+    margin-top: 22px;
+    padding-top: 18px;
+    gap: 22px;
+  }
+
+  .spec-copy {
+    line-height: 1.6;
+    margin-bottom: 12px;
   }
 
   .spec-list li,
@@ -2219,23 +2230,25 @@ figure img {
   }
 
   .about-head {
-    margin-bottom: 14px;
+    margin-bottom: 18px;
   }
 
   .about-cards {
-    gap: 12px;
+    gap: 16px;
   }
 
   .about-card {
-    padding: 14px 16px;
+    padding: 16px 18px;
   }
 
   .about-card h3 {
     font-size: 1.1rem;
+    margin-bottom: 8px;
   }
 
   .about-card p {
     font-size: 0.92rem;
+    line-height: 1.6;
   }
 
   .slide-arrow {
@@ -2329,16 +2342,17 @@ figure img {
   }
 
   .internship-head {
-    margin-bottom: 14px;
+    margin-bottom: 20px;
   }
 
   .career-cta {
-    padding: 16px;
-    gap: 12px;
+    padding: 18px;
+    gap: 14px;
   }
 
   .career-cta h3 {
     font-size: 1.08rem;
+    margin-bottom: 8px;
   }
 
   .site-footer {

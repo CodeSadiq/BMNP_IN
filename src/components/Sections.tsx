@@ -9,46 +9,46 @@ const PROBLEMS = [
     tag: "Water waste",
     title: "Clean water spills out of the overflow",
     description:
-      "Once your overhead tank is full, the motor keeps pushing water onto the roof or down the drain until someone switches it off.",
+      "Once full, a running pump spills clean water out of the overflow until switched off.",
   },
   {
     tag: "Power & motor",
     title: "You pay for wasted electricity and repairs",
     description:
-      "Every extra minute the pump runs adds to your electricity bill and puts unnecessary heat and wear on the motor.",
+      "Extra pump runtime adds to your power bill and puts unnecessary wear on the motor.",
   },
   {
     tag: "Daily hassle",
     title: "Someone always has to stay on watch",
     description:
-      "Family members have to listen for overflow, check the tank level, or worry when leaving home with the motor on.",
+      "Family members have to listen for overflow or keep checking the tank level.",
   },
 ] as const;
 
 const HOW_IT_WORKS_STEPS = [
   {
     step: "Step 1",
-    title: "You switch on the motor",
+    title: "Water pumps into the tank",
     description:
-      "Water begins pumping into the overhead tank while the float rests low near the bottom.",
+      "Water pumps into the overhead tank while the float rests near the bottom.",
   },
   {
     step: "Step 2",
     title: "The float rises with the water",
     description:
-      "As the tank fills, the buoyant float lifts up and moves a mechanical arm connected through the tank wall.",
+      "As the tank fills, the float lifts a mechanical arm through the tank wall.",
   },
   {
     step: "Step 3",
     title: "The motor turns off when full",
     description:
-      "Once the water reaches the full mark, the arm trips the outside switch to turn off the motor before any overflow.",
+      "At the full mark, the arm trips the outside switch to stop the motor before overflow.",
   },
   {
     step: "Step 4",
-    title: "The motor restarts when the level drops",
+    title: "The motor restarts when low",
     description:
-      "As water is used and the level drops to a low mark, the float lowers, switches the lever back on, and starts the motor automatically.",
+      "When water drops to the low mark, the float resets the switch and restarts the motor.",
   },
 ] as const;
 
@@ -237,8 +237,8 @@ export function ProblemSection() {
         <div>
           <h2>Why forgetting the motor is a daily problem</h2>
           <p className="section-lead">
-            With a manual switch, one missed sound or busy morning turns into
-            wasted water, higher bills, and constant checking.
+            With a manual switch, one missed alert means wasted water, higher
+            bills, and constant checking.
           </p>
         </div>
         <dl className="detail-list problem-list">
@@ -264,9 +264,8 @@ export function HowItWorksSection() {
         <div>
           <h2>How it works</h2>
           <p className="band-lead">
-            A simple mechanical float inside the tank automatically switches your
-            motor off when full and back on when the water drops to a low
-            level—with no wires, electronics, or sensors in the water.
+            A mechanical float inside the tank turns your motor off when full
+            and back on when low—with no electronics in the water.
           </p>
         </div>
         <ol className="steps-list">
@@ -306,8 +305,7 @@ export function ProductSection() {
           <div className="spec-block">
             <h3>Where it can be used</h3>
             <p className="spec-copy">
-              Starting with individual homes, the same mechanical design can
-              later serve a wide range of buildings:
+              Built for homes first, and adaptable to larger buildings:
             </p>
             <ul className="usage-list">
               {USAGE_PLACES.map((place) => (
@@ -335,16 +333,15 @@ export function AboutSection() {
             <div className="about-card">
               <h3>Our mission</h3>
               <p>
-                To develop simple, effective mechanical solutions that help
-                households stop wasting water and make daily water management
-                easier.
+                Build simple mechanical solutions that stop household water
+                waste effortlessly.
               </p>
             </div>
             <div className="about-card">
               <h3>Our vision</h3>
               <p>
-                To become a trusted Indian name in water conservation, with
-                practical technology that homes and institutions can reach.
+                Become a trusted Indian name in accessible water-saving
+                hardware for homes and institutions.
               </p>
             </div>
           </div>
@@ -401,8 +398,8 @@ export function TeamSection() {
           <span className="section-eyebrow">Leadership</span>
           <h2>Founders &amp; team</h2>
           <p className="section-lead">
-            Building practical, non-electric water conservation hardware at
-            Bihar Multinational Product.
+            Non-electric water conservation hardware built at Bihar Multinational
+            Product.
           </p>
         </div>
         <div className="team-grid">
@@ -437,9 +434,8 @@ export function InternshipSection() {
             <span className="section-eyebrow">Internships &amp; careers</span>
             <h2>Student training &amp; careers</h2>
             <p className="section-lead">
-              BMNP has provided hands-on internships to students—involving them
-              in mechanical prototyping, testing, and hardware workflows—with
-              completion certificates.
+              Hands-on student internships in mechanical prototyping, testing,
+              and hardware workflows—with completion certificates.
             </p>
           </div>
 
@@ -447,8 +443,7 @@ export function InternshipSection() {
             <div>
               <h3>Careers &amp; future internships</h3>
               <p className="meta-copy">
-                Interested in joining BMNP or applying for an upcoming student
-                internship? Get in touch with our team.
+                Want to join BMNP or apply for an internship? Get in touch.
               </p>
             </div>
             <Link href="/contact" className="btn">
