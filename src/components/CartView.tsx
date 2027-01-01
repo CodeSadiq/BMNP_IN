@@ -4,7 +4,12 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState, type FormEvent } from "react";
 import { useCart, type CartItem } from "@/lib/cart";
-import { getSwitchVariant, PRODUCT_NAME } from "@/lib/products";
+import {
+  formatPriceInr,
+  getSwitchVariant,
+  PRODUCT_NAME,
+  PRODUCT_PRICE_INR,
+} from "@/lib/products";
 
 interface SubmittedOrder {
   name: string;
@@ -12,6 +17,7 @@ interface SubmittedOrder {
   city: string;
   items: CartItem[];
   totalCount: number;
+  totalAmount: number;
 }
 
 export function CartView() {
@@ -32,6 +38,7 @@ export function CartView() {
       city: city.trim(),
       items: items.map((item) => ({ ...item })),
       totalCount,
+      totalAmount: totalCount * PRODUCT_PRICE_INR,
     });
     clearCart();
   };
@@ -54,7 +61,8 @@ export function CartView() {
           <p className="cart-lead">
             Thank you, {submitted.name}. Your pre-launch request for{" "}
             {submitted.totalCount}{" "}
-            {submitted.totalCount === 1 ? "unit" : "units"} has been noted for{" "}
+            {submitted.totalCount === 1 ? "unit" : "units"} (
+            {formatPriceInr(submitted.totalAmount)}) has been noted for{" "}
             {submitted.contact}
             {submitted.city ? ` (${submitted.city})` : ""}.
           </p>
@@ -62,11 +70,17 @@ export function CartView() {
             {submitted.items.map((item) => (
               <li key={item.color}>
                 <span>
-                  {PRODUCT_NAME} — {item.color}
+                  {PRODUCT_NAME} — {item.color} × {item.quantity}
                 </span>
-                <strong>× {item.quantity}</strong>
+                <strong>
+                  {formatPriceInr(item.quantity * PRODUCT_PRICE_INR)}
+                </strong>
               </li>
             ))}
+            <li className="cart-summary-total">
+              <span>Total</span>
+              <strong>{formatPriceInr(submitted.totalAmount)}</strong>
+            </li>
           </ul>
           <p className="cart-note">
             Final pricing and dispatch timing will be shared directly before
@@ -115,7 +129,10 @@ export function CartView() {
                     <h2>{PRODUCT_NAME}</h2>
                     <p className="cart-variant">Finish: {variant.color}</p>
                     <p className="cart-item-meta">
-                      Mechanical wall-mount float cut-off · Pre-launch batch
+                      {formatPriceInr(PRODUCT_PRICE_INR)} per unit · Line total:{" "}
+                      <strong>
+                        {formatPriceInr(item.quantity * PRODUCT_PRICE_INR)}
+                      </strong>
                     </p>
                   </div>
                   <div className="cart-item-controls">
@@ -172,18 +189,25 @@ export function CartView() {
             <ul className="cart-summary-list">
               {items.map((item) => (
                 <li key={item.color}>
-                  <span>{item.color} finish</span>
-                  <strong>× {item.quantity}</strong>
+                  <span>
+                    {item.color} finish × {item.quantity}
+                  </span>
+                  <strong>
+                    {formatPriceInr(item.quantity * PRODUCT_PRICE_INR)}
+                  </strong>
                 </li>
               ))}
               <li className="cart-summary-total">
-                <span>Total units</span>
-                <strong>{totalCount}</strong>
+                <span>
+                  Total ({totalCount} {totalCount === 1 ? "unit" : "units"})
+                </span>
+                <strong>{formatPriceInr(totalCount * PRODUCT_PRICE_INR)}</strong>
               </li>
             </ul>
             <p className="cart-note">
-              BMNP is currently in pre-launch testing. Submit your contact
-              details to reserve units and receive launch availability updates.
+              BMNP is currently in pre-launch testing ({formatPriceInr(PRODUCT_PRICE_INR)}/unit).
+              Submit your contact details to reserve units and receive launch
+              availability updates.
             </p>
 
             <form className="cart-form" onSubmit={handleSubmit}>

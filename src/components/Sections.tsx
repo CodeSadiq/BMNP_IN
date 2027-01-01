@@ -289,22 +289,27 @@ export function ProductSection() {
       <div className="w">
         <ProductShowcase />
 
-        <div className="product-meta">
-          <div className="meta-card">
+        <div className="product-specs">
+          <div className="spec-block">
             <h3>Before launch, we are testing</h3>
-            <ul className="testing-list">
-              {TESTING_PLAN.map((item) => (
-                <li key={item}>{item}</li>
+            <ol className="spec-list">
+              {TESTING_PLAN.map((item, idx) => (
+                <li key={item}>
+                  <span className="spec-num">
+                    {String(idx + 1).padStart(2, "0")}
+                  </span>
+                  <span>{item}</span>
+                </li>
               ))}
-            </ul>
+            </ol>
           </div>
-          <div className="meta-card">
+          <div className="spec-block">
             <h3>Where it can be used</h3>
-            <p className="meta-copy">
+            <p className="spec-copy">
               Starting with individual homes, the same mechanical design can
               later serve a wide range of buildings:
             </p>
-            <ul className="usage-tags">
+            <ul className="usage-list">
               {USAGE_PLACES.map((place) => (
                 <li key={place}>{place}</li>
               ))}

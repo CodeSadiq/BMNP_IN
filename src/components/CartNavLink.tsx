@@ -1,15 +1,19 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useCart } from "@/lib/cart";
 
 export function CartNavLink() {
+  const pathname = usePathname();
   const { totalCount } = useCart();
+  const isCart = pathname === "/cart";
 
   return (
     <Link
       href="/cart"
-      className="nav-cart"
+      className={`nav-cart${isCart ? " is-active" : ""}`}
+      aria-current={isCart ? "page" : undefined}
       aria-label={
         totalCount > 0 ? `Cart, ${totalCount} items` : "View shopping cart"
       }

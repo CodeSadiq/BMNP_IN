@@ -28,17 +28,17 @@ export function ContactForm() {
   return (
     <div className="w contact-wrap">
       <div className="contact-head">
-        <div>
+        <div className="contact-topbar">
           <span className="section-eyebrow">Contact</span>
-          <h1>Talk to us</h1>
-          <p className="section-lead">
-            Questions about testing, partnering, or internships? Send us a quick
-            note.
-          </p>
+          <Link href="/" className="btn btn-secondary contact-back-btn">
+            Back to home
+          </Link>
         </div>
-        <Link href="/" className="btn btn-secondary">
-          Back to home
-        </Link>
+        <h1>Talk to us</h1>
+        <p className="section-lead">
+          Questions about testing, partnering, or internships? Send us a quick
+          note.
+        </p>
       </div>
 
       <div className="cart-card">

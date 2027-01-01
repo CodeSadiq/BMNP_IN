@@ -2,10 +2,12 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { CartNavLink } from "@/components/CartNavLink";
 
 const NAV_LINKS = [
+  { href: "/", label: "Home" },
   { href: "/#problem", label: "Problem" },
   { href: "/#how", label: "How it works" },
   { href: "/#product", label: "Product" },
@@ -16,8 +18,20 @@ const NAV_LINKS = [
   { href: "/contact", label: "Contact" },
 ] as const;
 
+const SECTION_IDS = [
+  "problem",
+  "how",
+  "product",
+  "about",
+  "recognition",
+  "team",
+  "internship",
+] as const;
+
 export function Navbar() {
+  const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [scrollHref, setScrollHref] = useState("/");
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -30,11 +44,71 @@ export function Navbar() {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [menuOpen]);
 
+  useEffect(() => {
+    if (pathname !== "/") return;
+
+    let rafId: number | null = null;
+
+    const updateActiveSection = () => {
+      rafId = null;
+      const triggerY = 160;
+      let nextHref = "/";
+
+      for (const id of SECTION_IDS) {
+        const el = document.getElementById(id);
+        if (!el) continue;
+        if (el.getBoundingClientRect().top <= triggerY) {
+          nextHref = `/#${id}`;
+        }
+      }
+
+      if (
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 8
+      ) {
+        const lastId = SECTION_IDS[SECTION_IDS.length - 1];
+        if (document.getElementById(lastId)) {
+          nextHref = `/#${lastId}`;
+        }
+      }
+
+      setScrollHref((prev) => (prev === nextHref ? prev : nextHref));
+    };
+
+    const scheduleUpdate = () => {
+      if (rafId !== null) return;
+      rafId = requestAnimationFrame(updateActiveSection);
+    };
+
+    scheduleUpdate();
+    window.addEventListener("scroll", scheduleUpdate, { passive: true });
+    window.addEventListener("resize", scheduleUpdate, { passive: true });
+
+    return () => {
+      if (rafId !== null) cancelAnimationFrame(rafId);
+      window.removeEventListener("scroll", scheduleUpdate);
+      window.removeEventListener("resize", scheduleUpdate);
+    };
+  }, [pathname]);
+
+  const activeHref = pathname === "/" ? scrollHref : pathname;
+
+  const handleLinkClick = (href: string) => {
+    setMenuOpen(false);
+    if (pathname === "/" && (href === "/" || href.startsWith("/#"))) {
+      setScrollHref(href);
+    }
+  };
+
   return (
     <>
       <header className="site-header">
         <nav className="w nav" aria-label="Main">
-          <Link className="logo" href="/" onClick={() => setMenuOpen(false)}>
+          <Link
+            className="logo"
+            href="/"
+            onClick={() => handleLinkClick("/")}
+          >
             <Image
               src="/images/logo.webp"
               alt="BMNP, Bihar Multinational Product"
@@ -45,11 +119,26 @@ export function Navbar() {
           </Link>
 
           <div className="nav-desktop">
-            {NAV_LINKS.map((link) => (
-              <Link key={link.href} href={link.href} className="nav-link">
-                {link.label}
-              </Link>
-            ))}
+            {NAV_LINKS.map((link) => {
+              const isActive = activeHref === link.href;
+              return (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  className={`nav-link${isActive ? " is-active" : ""}`}
+                  aria-current={
+                    isActive
+                      ? link.href.startsWith("/#")
+                        ? "location"
+                        : "page"
+                      : undefined
+                  }
+                  onClick={() => handleLinkClick(link.href)}
+                >
+                  {link.label}
+                </Link>
+              );
+            })}
           </div>
 
           <div className="nav-right">
@@ -120,19 +209,29 @@ export function Navbar() {
             </div>
 
             <nav className="nav-drawer-links" aria-label="Mobile links">
-              {NAV_LINKS.map((link) => (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  className="nav-drawer-link"
-                  onClick={() => setMenuOpen(false)}
-                >
-                  <span>{link.label}</span>
-                  <span className="nav-mobile-arrow" aria-hidden="true">
-                    ›
-                  </span>
-                </Link>
-              ))}
+              {NAV_LINKS.map((link) => {
+                const isActive = activeHref === link.href;
+                return (
+                  <Link
+                    key={link.href}
+                    href={link.href}
+                    className={`nav-drawer-link${isActive ? " is-active" : ""}`}
+                    aria-current={
+                      isActive
+                        ? link.href.startsWith("/#")
+                          ? "location"
+                          : "page"
+                        : undefined
+                    }
+                    onClick={() => handleLinkClick(link.href)}
+                  >
+                    <span>{link.label}</span>
+                    <span className="nav-mobile-arrow" aria-hidden="true">
+                      ›
+                    </span>
+                  </Link>
+                );
+              })}
             </nav>
 
             <div className="nav-drawer-footer">

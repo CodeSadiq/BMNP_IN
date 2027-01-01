@@ -5,7 +5,9 @@ import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { addToCart } from "@/lib/cart";
 import {
+  formatPriceInr,
   getSwitchVariant,
+  PRODUCT_PRICE_INR,
   SWITCH_VARIANTS,
   type SwitchColor,
 } from "@/lib/products";
@@ -47,17 +49,47 @@ export function ProductShowcase() {
       <div>
         <span className="section-eyebrow">Product</span>
         <h2>The switch mechanism</h2>
+        <p className="product-price">
+          <strong>{formatPriceInr(PRODUCT_PRICE_INR)}</strong>{" "}
+          <span>per unit</span>
+        </p>
         <p className="section-lead">
-          A threaded body fits through the tank wall with a hex nut. Inside, a
-          pivoting lever follows the float—switching the motor off when the
-          water rises to full and back on when the level drops—so no sensors or
-          electricity ever touch the water.
+          A threaded body mounts through the tank wall with a hex nut. Inside,
+          a pivoting lever moves with the float to switch the motor off when
+          the tank fills and back on when the water drops, keeping all wiring
+          outside the tank.
         </p>
-        <p className="selected-finish">
-          Selected finish: <strong>{active.color}</strong>
-        </p>
+
+        <div className="finish-picker">
+          <span className="finish-label">
+            Finish: <strong>{active.color}</strong>
+          </span>
+          <div className="swatch-group" role="group" aria-label="Switch colour">
+            {SWITCH_VARIANTS.map((variant) => (
+              <button
+                key={variant.color}
+                type="button"
+                className="swatch-btn"
+                aria-pressed={active.color === variant.color}
+                onClick={() => setSelectedColor(variant.color)}
+              >
+                <span
+                  className="swatch-dot"
+                  style={{ backgroundColor: variant.swatch }}
+                  aria-hidden="true"
+                />
+                <span>{variant.color}</span>
+              </button>
+            ))}
+          </div>
+        </div>
+
         <div className="product-actions">
-          <button type="button" className="btn" onClick={handleBuyNow}>
+          <button
+            type="button"
+            className="btn product-buy-btn"
+            onClick={handleBuyNow}
+          >
             Buy now
           </button>
           <button
@@ -79,19 +111,10 @@ export function ProductShowcase() {
             height={active.height}
           />
         </div>
-        <div className="sws" role="group" aria-label="Switch colour">
-          {SWITCH_VARIANTS.map((variant) => (
-            <button
-              key={variant.color}
-              type="button"
-              className="btn sw"
-              aria-pressed={active.color === variant.color}
-              onClick={() => setSelectedColor(variant.color)}
-            >
-              {variant.color}
-            </button>
-          ))}
-        </div>
+        <figcaption className="shot-caption">
+          <span>{active.color} finish</span>
+          <span>{formatPriceInr(PRODUCT_PRICE_INR)} · Wall-mount unit</span>
+        </figcaption>
       </figure>
     </div>
   );
