@@ -103,7 +103,7 @@ export function Navbar() {
   return (
     <>
       <header className="site-header">
-        <nav className="w nav" aria-label="Main">
+        <nav className="nav" aria-label="Main">
           <Link
             className="logo"
             href="/"
@@ -185,7 +185,6 @@ export function Navbar() {
             aria-label="Mobile navigation"
           >
             <div className="nav-drawer-head">
-              <span className="nav-drawer-title">Menu</span>
               <button
                 type="button"
                 className="nav-drawer-close"
@@ -193,8 +192,8 @@ export function Navbar() {
                 onClick={() => setMenuOpen(false)}
               >
                 <svg
-                  width="20"
-                  height="20"
+                  width="22"
+                  height="22"
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
@@ -225,27 +224,11 @@ export function Navbar() {
                     }
                     onClick={() => handleLinkClick(link.href)}
                   >
-                    <span>{link.label}</span>
-                    <span className="nav-mobile-arrow" aria-hidden="true">
-                      ›
-                    </span>
+                    {link.label}
                   </Link>
                 );
               })}
             </nav>
-
-            <div className="nav-drawer-footer">
-              <Link
-                href="/cart"
-                className="btn"
-                onClick={() => setMenuOpen(false)}
-              >
-                View cart
-              </Link>
-              <span className="nav-drawer-note">
-                Bihar Multinational Product
-              </span>
-            </div>
           </aside>
         </>
       )}
