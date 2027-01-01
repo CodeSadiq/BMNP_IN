@@ -1626,16 +1626,9 @@ figure img {
   .footer-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-}
 
-@media (max-width: 580px) {
-  .site-footer {
-    padding: 52px 0 28px;
-  }
-
-  .footer-grid {
-    grid-template-columns: 1fr;
-    gap: 28px;
+  .footer-brand {
+    grid-column: 1 / -1;
   }
 }
 
@@ -2331,17 +2324,55 @@ figure img {
   }
 
   .site-footer {
-    padding: 34px 0 22px;
+    padding: 28px 0 20px;
   }
 
   .footer-grid {
-    gap: 20px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 24px;
+  }
+
+  .footer-brand {
+    grid-column: 1 / -1;
+    gap: 8px;
+  }
+
+  .footer-logo {
+    padding: 4px 8px;
+  }
+
+  .footer-logo img {
+    height: 28px;
+  }
+
+  .footer-tagline {
+    font-size: 0.85rem;
+    line-height: 1.5;
+  }
+
+  .footer-location {
+    font-size: 0.78rem;
+  }
+
+  .footer-col h3 {
+    font-size: 0.9rem;
+    margin-bottom: 8px;
+  }
+
+  .footer-links {
+    gap: 7px;
+  }
+
+  .footer-links a {
+    font-size: 0.86rem;
   }
 
   .footer-bottom {
-    margin-top: 24px;
-    padding-top: 16px;
-    font-size: 0.8rem;
+    margin-top: 20px;
+    padding-top: 14px;
+    gap: 6px;
+    font-size: 0.78rem;
+    line-height: 1.45;
   }
 
   .cart-page,
